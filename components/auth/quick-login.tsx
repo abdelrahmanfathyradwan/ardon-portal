@@ -1,6 +1,6 @@
 'use client'
 
-import { AlertCircle, ShieldCheck, UserRound } from 'lucide-react'
+import { AlertCircle, UserRound } from 'lucide-react'
 import { useActionState, useState } from 'react'
 import { useI18n } from '@/components/i18n-provider'
 import { Button } from '@/components/ui/button'
@@ -59,34 +59,20 @@ export function QuickLogin() {
           </p>
         ) : null}
 
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2">
           <Button
             type="submit"
             name="role"
             value="client"
             variant="outline"
             disabled={pending}
-            className="h-auto flex-col items-start gap-1 rounded-xl border-border bg-card px-3.5 py-3 text-start whitespace-normal hover:border-brand/30 hover:bg-brand-soft/60"
+            className="h-auto flex-col items-start gap-1 rounded-xl border-border bg-card px-4 py-3 text-start whitespace-normal hover:border-brand/30 hover:bg-brand-soft/60"
           >
             <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
               <UserRound className="size-4 text-brand" aria-hidden="true" />
               {t('auth.demo.client')}
             </span>
             <span className="text-xs font-normal leading-relaxed text-muted-foreground">{t('auth.demo.clientHint')}</span>
-          </Button>
-          <Button
-            type="submit"
-            name="role"
-            value="admin"
-            variant="outline"
-            disabled={pending}
-            className="h-auto flex-col items-start gap-1 rounded-xl border-border bg-card px-3.5 py-3 text-start whitespace-normal hover:border-brand/30 hover:bg-brand-soft/60"
-          >
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-              <ShieldCheck className="size-4 text-brand" aria-hidden="true" />
-              {t('auth.demo.admin')}
-            </span>
-            <span className="text-xs font-normal leading-relaxed text-muted-foreground">{t('auth.demo.adminHint')}</span>
           </Button>
         </div>
       </form>

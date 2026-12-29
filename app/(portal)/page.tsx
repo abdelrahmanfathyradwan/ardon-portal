@@ -91,6 +91,12 @@ export default async function OverviewPage({
           value={formatNumber(summary.impressions)}
           delta={summary.impressionsDelta}
           hint={t('kpi.impressions.hint')}
+          footer={
+            <div className="flex items-center justify-between rounded-xl bg-muted/60 px-3 py-2 text-xs">
+              <span className="text-muted-foreground">{lang === 'ar' ? 'المصدر' : 'Source'}</span>
+              <span className="font-medium text-foreground">Google Search</span>
+            </div>
+          }
         />
 
         <KpiCard
@@ -100,17 +106,17 @@ export default async function OverviewPage({
           delta={summary.clicksDelta}
           hint={t('kpi.clicks.hint')}
           footer={
-            <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
-              <div className="rounded-lg bg-muted/70 px-2.5 py-2">
-                <dt className="text-muted-foreground">{t('kpi.clicks.ctr')}</dt>
-                <dd className="mt-1 flex items-center gap-1.5 font-display text-sm font-semibold tabular-nums text-foreground">
+            <dl className="grid grid-cols-2 gap-2 text-xs">
+              <div className="rounded-xl bg-muted/60 px-2.5 py-2">
+                <dt className="text-[11px] text-muted-foreground">{t('kpi.clicks.ctr')}</dt>
+                <dd className="mt-1 flex flex-wrap items-center gap-1 font-display text-sm font-semibold tabular-nums text-foreground">
                   {formatCtr(summary.ctr)}
                   <TrendBadge value={summary.ctrDelta} />
                 </dd>
               </div>
-              <div className="rounded-lg bg-muted/70 px-2.5 py-2">
-                <dt className="text-muted-foreground">{t('kpi.clicks.position')}</dt>
-                <dd className="mt-1 flex items-center gap-1.5 font-display text-sm font-semibold tabular-nums text-foreground">
+              <div className="rounded-xl bg-muted/60 px-2.5 py-2">
+                <dt className="text-[11px] text-muted-foreground">{t('kpi.clicks.position')}</dt>
+                <dd className="mt-1 flex flex-wrap items-center gap-1 font-display text-sm font-semibold tabular-nums text-foreground">
                   {formatPosition(summary.avgPosition)}
                   <TrendBadge value={summary.positionDelta} kind="position" />
                 </dd>
@@ -126,13 +132,13 @@ export default async function OverviewPage({
           delta={summary.usersDelta}
           hint={t('kpi.users.hint')}
           footer={
-            <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
-              <span className="font-display text-sm font-semibold tabular-nums text-foreground">
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-muted/60 px-3 py-2 text-xs">
+              <span className="text-muted-foreground">{t('kpi.users.sessions')}</span>
+              <span className="flex items-center gap-1.5 font-display text-sm font-semibold tabular-nums text-foreground">
                 {formatNumber(summary.sessions)}
+                <TrendBadge value={summary.sessionsDelta} />
               </span>
-              {t('kpi.users.sessions')}
-              <TrendBadge value={summary.sessionsDelta} />
-            </p>
+            </div>
           }
         />
 
@@ -144,6 +150,14 @@ export default async function OverviewPage({
           value={formatNumber(summary.leads)}
           delta={summary.leadsDelta}
           hint={t('kpi.leads.hint')}
+          footer={
+            <div className="flex items-center justify-between rounded-xl bg-brand-soft/80 px-3 py-2 text-xs">
+              <span className="font-medium text-brand-strong">
+                {lang === 'ar' ? 'تحويلات مباشرة' : 'Direct conversions'}
+              </span>
+              <span className="font-semibold text-brand-strong">GA4 Live</span>
+            </div>
+          }
         />
       </section>
 
@@ -157,15 +171,12 @@ export default async function OverviewPage({
           return (
             <div key={event.key} className="flex flex-col gap-3 rounded-xl border border-border/70 bg-muted/40 p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex size-8 items-center justify-center rounded-lg bg-card text-foreground ring-1 ring-border">
+                <span className="inline-flex size-9 items-center justify-center rounded-xl bg-card text-foreground shadow-xs ring-1 ring-border">
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
-                <code
-                  dir="ltr"
-                  className="rounded bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground ring-1 ring-border"
-                >
-                  {event.eventName}
-                </code>
+                <span className="rounded-full bg-card px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-muted-foreground ring-1 ring-border">
+                  {Math.round(share * 100)}% {t('leads.share')}
+                </span>
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold leading-none tabular-nums text-foreground">

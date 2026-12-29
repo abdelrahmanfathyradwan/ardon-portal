@@ -216,11 +216,13 @@ export default async function OverviewPage({
       </SectionCard>
 
       {/* Top pages + Site health */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-3">
+        <div className="min-w-0 lg:col-span-2">
           <TopPagesTable pages={topPages} lang={lang} t={t} />
         </div>
-        <SiteHealthCard workspace={workspace} t={t} />
+        <div className="min-w-0">
+          <SiteHealthCard workspace={workspace} t={t} />
+        </div>
       </div>
 
       {workspace.plan === 'basic' ? <ProBanner t={t} /> : null}

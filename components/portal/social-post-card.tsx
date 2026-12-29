@@ -71,7 +71,7 @@ export function SocialPostCard({ post }: { post: SocialPost }) {
   }
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-24px_rgba(15,23,42,0.25)]">
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-24px_rgba(15,23,42,0.25)]">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 px-5 py-3.5">
         <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
           <span className="inline-flex size-7 items-center justify-center rounded-lg bg-muted text-foreground">
@@ -85,7 +85,7 @@ export function SocialPostCard({ post }: { post: SocialPost }) {
         </span>
       </header>
 
-      <div className="flex flex-1 flex-col gap-4 px-5 py-4">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 px-5 py-4">
         <p className="whitespace-pre-line text-pretty text-[14px] leading-relaxed text-foreground/90">{copy}</p>
 
         <a

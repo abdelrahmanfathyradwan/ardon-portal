@@ -215,8 +215,8 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 lg:gap-8">{children}</div>
+        <main className="min-w-0 flex-1 overflow-x-clip px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+          <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-6 lg:gap-8">{children}</div>
         </main>
       </div>
 

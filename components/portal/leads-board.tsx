@@ -208,7 +208,13 @@ export function LeadsBoard({ leads }: { leads: LeadItem[] }) {
 
           {state?.error ? (
             <p className="mt-3 text-xs font-medium text-brand-strong">
-              {isAr ? 'تأكد من تعبئة الاسم ورقم الجوال والخدمة بشكل صحيح.' : 'Please fill in valid client name, phone, and service.'}
+              {state.error === 'leads.form.required'
+                ? isAr
+                  ? 'تأكد من تعبئة الاسم ورقم الجوال والخدمة بشكل صحيح.'
+                  : 'Please fill in valid client name, phone, and service.'
+                : isAr
+                  ? `تعذر الحفظ${state.detail ? `: ${state.detail}` : ''}`
+                  : `Could not save${state.detail ? `: ${state.detail}` : ''}`}
             </p>
           ) : null}
           {state?.ok ? (

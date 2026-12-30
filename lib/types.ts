@@ -165,5 +165,5 @@ export type DemoSeed = {
   syncLogs: SyncLog[]
 }
 
-export type ActionState = { ok?: boolean; error?: string } | null
+export type ActionState = { ok?: boolean; error?: string; detail?: string } | null
 export type LoginState = { error?: string } | null

@@ -360,6 +360,9 @@ create table if not exists public.leads (
 
 alter table public.leads enable row level security;
 
+grant select, insert, update, delete on table public.leads to authenticated;
+grant all on table public.leads to service_role;
+
 drop policy if exists "leads_member_select" on public.leads;
 create policy "leads_member_select" on public.leads
   for select to authenticated using (public.is_workspace_member());

@@ -51,7 +51,7 @@ export async function createLeadAction(_prev: ActionState, formData: FormData): 
     })
     if (error) {
       console.error('[ardon] createLeadAction failed:', error.message)
-      return { ok: false, error: 'leads.form.failed' }
+      return { ok: false, error: 'leads.form.failed', detail: error.message }
     }
     revalidatePath('/leads')
     return { ok: true }

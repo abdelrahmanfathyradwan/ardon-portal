@@ -8,6 +8,7 @@ import { useI18n } from '@/components/i18n-provider'
 import { ArdonMark } from '@/components/portal/ardon-mark'
 import { LanguageSwitcher } from '@/components/portal/language-switcher'
 import { PlanBadge } from '@/components/portal/plan-badge'
+import { PwaInstallButton } from '@/components/portal/pwa-install'
 import { ADMIN_NAV_ITEM, NAV_SECTIONS, isNavActive, type NavItem } from '@/components/portal/nav'
 import { signOutAction } from '@/lib/actions/auth'
 import { formatDateTime } from '@/lib/format'
@@ -209,6 +210,7 @@ export function AppShell({
             </p>
 
             <div className="ms-auto flex items-center gap-2">
+              <PwaInstallButton />
               <a
                 href={WEBMAIL_URL}
                 target="_blank"

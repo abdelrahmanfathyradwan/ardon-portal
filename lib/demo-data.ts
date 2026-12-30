@@ -5,6 +5,7 @@ import type {
   DailyMetric,
   DemoSeed,
   GeoCheck,
+  LeadItem,
   MonthlyReport,
   QuickWin,
   SocialPost,
@@ -530,6 +531,49 @@ export function createDemoSeed(today: Date = new Date()): DemoSeed {
     },
   ]
 
+  const leads: LeadItem[] = [
+    {
+      id: 'lead-1',
+      client_name: 'م. خالد العتيبي',
+      phone: '+966551234890',
+      service_type: 'رفع مساحي معتمد وكروكي',
+      source: 'whatsapp',
+      status: 'new',
+      notes: 'أرض تجارية في حي الحمدانية — يحتاج موعد رفع مساحي هذا الأسبوع.',
+      created_at: addDays(today, 0).toISOString(),
+    },
+    {
+      id: 'lead-2',
+      client_name: 'شركة المدار للتطوير',
+      phone: '+966509876543',
+      service_type: 'تصميم معماري وإنشائي + ترخيص',
+      source: 'website',
+      status: 'contacted',
+      notes: 'مبنى إداري وتجاري — تم إرسال الملف التعريفي وطلب المخططات.',
+      created_at: addDays(today, -1).toISOString(),
+    },
+    {
+      id: 'lead-3',
+      client_name: 'أ. فيصل الزهراني',
+      phone: '+966543219876',
+      service_type: 'تصميم فيلا وإشراف هندسي',
+      source: 'phone',
+      status: 'negotiating',
+      notes: 'فيلا سكنية — يراجع عرض التصميم والإشراف.',
+      created_at: addDays(today, -3).toISOString(),
+    },
+    {
+      id: 'lead-4',
+      client_name: 'مؤسسة الرؤية الحديثة',
+      phone: '+966567891234',
+      service_type: 'عزل أسطح وتكسية واجهات',
+      source: 'website',
+      status: 'won',
+      notes: 'تم توقيع العقد وبدء معاينة الموقع.',
+      created_at: addDays(today, -6).toISOString(),
+    },
+  ]
+
   return {
     workspace,
     dailyMetrics: generateDailyMetrics(today),
@@ -540,6 +584,7 @@ export function createDemoSeed(today: Date = new Date()): DemoSeed {
     quickWins,
     socialPosts: buildSocialPosts(today),
     requests: buildRequests(today),
+    leads,
     syncLogs,
   }
 }

@@ -1,4 +1,5 @@
 import {
+  Briefcase,
   FileText,
   FolderPlus,
   LayoutDashboard,
@@ -6,6 +7,7 @@ import {
   Share2,
   Sparkles,
   TrendingUp,
+  UsersRound,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -26,6 +28,8 @@ export const NAV_SECTIONS: NavSection[] = [
     titleKey: 'nav.section.dashboard',
     items: [
       { href: '/', labelKey: 'nav.overview', icon: LayoutDashboard },
+      { href: '/leads', labelKey: 'nav.leads', icon: UsersRound },
+      { href: '/company-hub', labelKey: 'nav.companyHub', icon: Briefcase },
       { href: '/content', labelKey: 'nav.content', icon: FileText },
     ],
   },

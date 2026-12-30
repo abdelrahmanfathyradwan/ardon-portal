@@ -12,6 +12,8 @@ export type RequestType = 'new_project' | 'update_info' | 'note'
 export type RequestCategory = 'villas' | 'commercial' | 'industrial' | 'interior'
 export type RequestScope = 'design' | 'design_supervision' | 'design_build'
 export type RequestStatus = 'new' | 'in_progress' | 'published'
+export type LeadSource = 'website' | 'whatsapp' | 'phone' | 'manual'
+export type LeadStatus = 'new' | 'contacted' | 'negotiating' | 'won' | 'archived'
 export type SyncStatus = 'success' | 'skipped' | 'error'
 
 export type Workspace = {
@@ -131,6 +133,17 @@ export type ClientRequest = {
   created_at: string
 }
 
+export type LeadItem = {
+  id: string
+  client_name: string
+  phone: string
+  service_type: string
+  source: LeadSource
+  status: LeadStatus
+  notes: string | null
+  created_at: string
+}
+
 export type SyncLog = {
   id: string
   status: SyncStatus
@@ -148,6 +161,7 @@ export type DemoSeed = {
   quickWins: QuickWin[]
   socialPosts: SocialPost[]
   requests: ClientRequest[]
+  leads: LeadItem[]
   syncLogs: SyncLog[]
 }
 

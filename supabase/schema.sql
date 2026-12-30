@@ -344,3 +344,34 @@ drop policy if exists "ardon_request_uploads_select" on storage.objects;
 create policy "ardon_request_uploads_select" on storage.objects
   for select to authenticated
   using (bucket_id = 'request-uploads');
+
+-- ------------------------------------------------------------------ mini CRM (leads)
+create table if not exists public.leads (
+  id uuid primary key default gen_random_uuid(),
+  client_name text not null,
+  phone text not null,
+  service_type text not null,
+  source text not null default 'manual' check (source in ('website', 'whatsapp', 'phone', 'manual')),
+  status text not null default 'new' check (status in ('new', 'contacted', 'negotiating', 'won', 'archived')),
+  notes text,
+  created_by uuid references auth.users (id) on delete set null default auth.uid(),
+  created_at timestamptz not null default now()
+);
+
+alter table public.leads enable row level security;
+
+drop policy if exists "leads_member_select" on public.leads;
+create policy "leads_member_select" on public.leads
+  for select to authenticated using (public.is_workspace_member());
+
+drop policy if exists "leads_member_insert" on public.leads;
+create policy "leads_member_insert" on public.leads
+  for insert to authenticated with check (public.is_workspace_member());
+
+drop policy if exists "leads_member_update" on public.leads;
+create policy "leads_member_update" on public.leads
+  for update to authenticated using (public.is_workspace_member()) with check (public.is_workspace_member());
+
+drop policy if exists "leads_admin_delete" on public.leads;
+create policy "leads_admin_delete" on public.leads
+  for delete to authenticated using (public.is_admin());

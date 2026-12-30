@@ -11,6 +11,9 @@ import type {
   DailyMetric,
   GeoCheck,
   GeoPlatform,
+  LeadItem,
+  LeadSource,
+  LeadStatus,
   MonthlyReport,
   QuickWin,
   QuickWinStatus,
@@ -430,6 +433,31 @@ export async function getLatestSync(): Promise<SyncLog | null> {
  * Client-request photos are stored in the private `request-uploads` bucket;
  * this returns short-lived signed URLs keyed by object path.
  */
+export async function getLeads(): Promise<LeadItem[]> {
+  if (isDemoMode()) return getDemoStore().leads
+  try {
+    const supabase = await createClient()
+    const { data, error } = await supabase.from('leads').select('*').order('created_at', { ascending: false })
+    if (error) {
+      logError('leads read failed', error)
+      return []
+    }
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      client_name: String(row.client_name ?? ''),
+      phone: String(row.phone ?? ''),
+      service_type: String(row.service_type ?? ''),
+      source: (['website', 'whatsapp', 'phone', 'manual'].includes(String(row.source)) ? row.source : 'manual') as LeadSource,
+      status: (['new', 'contacted', 'negotiating', 'won', 'archived'].includes(String(row.status)) ? row.status : 'new') as LeadStatus,
+      notes: row.notes ? String(row.notes) : null,
+      created_at: String(row.created_at ?? new Date().toISOString()),
+    }))
+  } catch (error) {
+    logError('leads read threw', error)
+    return []
+  }
+}
+
 export async function getSignedImageUrls(paths: string[]): Promise<Record<string, string>> {
   if (!paths.length || isDemoMode()) return {}
   try {

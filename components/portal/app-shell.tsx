@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
-import { LogOut, Menu, X } from 'lucide-react'
+import { ExternalLink, LogOut, Mail, Menu, X } from 'lucide-react'
 import { useI18n } from '@/components/i18n-provider'
 import { ArdonMark } from '@/components/portal/ardon-mark'
 import { LanguageSwitcher } from '@/components/portal/language-switcher'
@@ -13,6 +13,8 @@ import { signOutAction } from '@/lib/actions/auth'
 import { formatDateTime } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { Plan, Role } from '@/lib/types'
+
+const WEBMAIL_URL = 'https://ams204.greengeeks.net:2096/'
 
 type ShellSession = {
   fullName: string
@@ -127,6 +129,18 @@ export function AppShell({
               {t('nav.lastSync')}: {lastSyncLabel}
             </span>
           </p>
+          <a
+            href={WEBMAIL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.12]"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <Mail className="size-3.5 shrink-0 text-brand-soft" aria-hidden="true" />
+              <span className="truncate">{t('nav.webmailOpen')}</span>
+            </span>
+            <ExternalLink className="size-3 shrink-0 text-sidebar-muted" aria-hidden="true" />
+          </a>
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label={t('app.name')}>
@@ -195,6 +209,15 @@ export function AppShell({
             </p>
 
             <div className="ms-auto flex items-center gap-2">
+              <a
+                href={WEBMAIL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-brand/25 bg-brand-soft px-3 text-xs font-semibold text-brand-strong transition-colors hover:bg-brand hover:text-white"
+              >
+                <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>{t('nav.webmail')}</span>
+              </a>
               {session.demo ? (
                 <span className="hidden rounded-full border border-warning/25 bg-warning-soft px-2.5 py-1 text-[11px] font-medium leading-none text-warning sm:inline-flex">
                   {t('common.demoShort')}

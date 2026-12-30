@@ -42,8 +42,9 @@ export const DEMO_ACCOUNTS = {
 
 export function googleConfigured() {
   return Boolean(
-    process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL &&
-      process.env.GOOGLE_PRIVATE_KEY &&
+    process.env.GOOGLE_CLIENT_ID &&
+      process.env.GOOGLE_CLIENT_SECRET &&
+      process.env.GOOGLE_REFRESH_TOKEN &&
       process.env.GSC_SITE_URL &&
       process.env.GA4_PROPERTY_ID,
   )

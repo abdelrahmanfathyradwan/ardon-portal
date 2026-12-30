@@ -27,15 +27,16 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | real mode | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | real mode | Anon / publishable key (RLS-protected reads and auth) |
-| `SUPABASE_SERVICE_ROLE_KEY` | real mode | Server-only key for admin actions and the metrics sync |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | real mode | Publishable (`sb_publishable_...`) or anon key (RLS-protected reads and auth) |
+| `SUPABASE_SERVICE_ROLE_KEY` | real mode | Server-only secret key (`sb_secret_...` or `service_role`) for admin actions and sync |
 | `NEXT_PUBLIC_DEMO_MODE` | no | `true` forces the built-in demo dataset |
 | `NEXT_PUBLIC_DEMO_LOGIN` | no | Shows the one-click demo login card on `/login` (`false` hides it everywhere) |
 | `DEMO_CLIENT_EMAIL` / `DEMO_CLIENT_PASSWORD` | no | Seeded client account used by the quick-login button |
 | `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` | no | Seeded admin account used by the quick-login button |
 | `DEMO_SESSION_SECRET` | demo mode | HMAC secret for the signed demo-session cookie |
-| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | sync | Service-account email |
-| `GOOGLE_PRIVATE_KEY` | sync | Service-account private key, literal `\n` escapes on one line |
+| `GOOGLE_CLIENT_ID` | sync | Google Cloud OAuth 2.0 Client ID |
+| `GOOGLE_CLIENT_SECRET` | sync | Google Cloud OAuth 2.0 Client Secret |
+| `GOOGLE_REFRESH_TOKEN` | sync | Long-lived OAuth 2.0 Refresh Token (with `webmasters.readonly` + `analytics.readonly`) |
 | `GSC_SITE_URL` | sync | e.g. `sc-domain:ardonoffice.com` or `https://www.ardonoffice.com/` |
 | `GA4_PROPERTY_ID` | sync | GA4 property ID (digits only) |
 | `CRON_SECRET` | cron | Bearer secret checked by `/api/cron/sync-metrics` |
@@ -53,13 +54,14 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 
 **Access model (RLS):** any signed-in team member (`profiles` row) reads workspace data; only `role = 'admin'` writes content, plans and sync logs. Clients can insert `client_requests` (always `status = 'new'`, `created_by = auth.uid()`) and read the shared request list; members may only flip `social_posts.is_published`. Admins cannot be self-promoted: `profiles` has no member-level INSERT/UPDATE policy.
 
-## 4. Google APIs (Search Console + Analytics 4)
+## 4. Google APIs (Search Console + Analytics 4 via OAuth 2.0)
 
 1. In Google Cloud create a project and enable **Google Search Console API** and **Google Analytics Data API**.
-2. Create a **service account** and a JSON key. Copy `client_email` → `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `private_key` → `GOOGLE_PRIVATE_KEY`.
-3. Search Console → Settings → Users and permissions → add the service-account email as **Restricted** (read) for `ardonoffice.com`.
-4. GA4 → Admin → Property access management → add the service-account email as **Viewer**.
-5. Set `GSC_SITE_URL` and `GA4_PROPERTY_ID`.
+2. Configure the **OAuth consent screen** (set publishing status to **Production** so refresh tokens do not expire after 7 days, or add the Google account as a test user while testing) and create a **Web application** OAuth 2.0 Client ID (with `https://developers.google.com/oauthplayground` as an authorized redirect URI if using OAuth Playground).
+3. Authorize with the Google account that already has read/owner access to **Search Console** and **GA4** using scopes:
+   - `https://www.googleapis.com/auth/webmasters.readonly`
+   - `https://www.googleapis.com/auth/analytics.readonly`
+4. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `GSC_SITE_URL`, and `GA4_PROPERTY_ID`.
 
 The modules live in `lib/google/` (`auth.ts`, `gsc.ts`, `ga4.ts`) and `lib/sync-metrics.ts`. A sync pulls 180 days of daily metrics, top pages, GA4 conversion events (`click_whatsapp`, `click_phone`, `cta_start_project`, `click_service_card`, `generate_lead`) and quick-win queries (positions 10.5–20.5) and upserts them into Supabase. If Google credentials are missing the run is logged as `skipped` instead of failing.
 

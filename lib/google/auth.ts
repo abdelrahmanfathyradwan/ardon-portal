@@ -6,27 +6,26 @@ export const GOOGLE_SCOPES = [
 ]
 
 export type GoogleCredentials = {
-  clientEmail: string
-  privateKey: string
+  clientId: string
+  clientSecret: string
+  refreshToken: string
 }
 
-/** Reads the service-account env vars and normalises escaped newlines in the key. */
+/** Reads the Google OAuth 2.0 env vars used to refresh access tokens. */
 export function getGoogleCredentials(): GoogleCredentials | null {
-  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL
-  const rawKey = process.env.GOOGLE_PRIVATE_KEY
-  if (!clientEmail || !rawKey) return null
-  const privateKey = rawKey.includes('\\n') ? rawKey.replace(/\\n/g, '\n') : rawKey
-  return { clientEmail, privateKey }
+  const clientId = process.env.GOOGLE_CLIENT_ID?.trim()
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim()
+  const refreshToken = process.env.GOOGLE_REFRESH_TOKEN?.trim()
+  if (!clientId || !clientSecret || !refreshToken) return null
+  return { clientId, clientSecret, refreshToken }
 }
 
-export type GoogleAuthClient = InstanceType<typeof google.auth.JWT>
+export type GoogleAuthClient = InstanceType<typeof google.auth.OAuth2>
 
 export function getGoogleAuth(): GoogleAuthClient | null {
   const credentials = getGoogleCredentials()
   if (!credentials) return null
-  return new google.auth.JWT({
-    email: credentials.clientEmail,
-    key: credentials.privateKey,
-    scopes: GOOGLE_SCOPES,
-  })
+  const oauth2Client = new google.auth.OAuth2(credentials.clientId, credentials.clientSecret)
+  oauth2Client.setCredentials({ refresh_token: credentials.refreshToken })
+  return oauth2Client
 }

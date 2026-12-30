@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isDemoMode } from '@/lib/env'
 
-const PUBLIC_PATHS = new Set(['/login', '/auth/error'])
+const PUBLIC_PATHS = new Set(['/login', '/auth/error', '/privacy'])
 
 export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl

@@ -1,5 +1,5 @@
 import { BetaAnalyticsDataClient } from '@google-analytics/data'
-import { getGoogleCredentials } from './auth'
+import { getGoogleAuth } from './auth'
 
 export const GA4_EVENTS = [
   'click_whatsapp',
@@ -10,11 +10,9 @@ export const GA4_EVENTS = [
 ] as const
 
 function createGaClient() {
-  const credentials = getGoogleCredentials()
-  if (!credentials) throw new Error('Google service account credentials are not configured')
-  return new BetaAnalyticsDataClient({
-    credentials: { client_email: credentials.clientEmail, private_key: credentials.privateKey },
-  })
+  const authClient = getGoogleAuth()
+  if (!authClient) throw new Error('Google OAuth credentials are not configured')
+  return new BetaAnalyticsDataClient({ authClient })
 }
 
 function isoDate(value?: string | null) {

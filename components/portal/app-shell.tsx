@@ -188,46 +188,50 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
+    <div className="min-h-dvh w-full overflow-x-clip bg-background lg:grid lg:grid-cols-[272px_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-dvh lg:block">{sidebarContent()}</aside>
 
       <div className="flex min-h-dvh min-w-0 flex-col">
         <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
-          <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:px-8">
+          <div className="flex h-14 items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label={t('nav.openMenu')}
-              className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground lg:hidden"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground lg:hidden"
             >
               <Menu className="size-4.5" aria-hidden="true" />
             </button>
 
-            <span className="font-display text-sm font-semibold tracking-[0.22em] text-foreground lg:hidden">ARDON</span>
+            <span className="shrink-0 font-display text-sm font-semibold tracking-[0.18em] text-foreground lg:hidden">ARDON</span>
 
             <p className="hidden truncate text-sm font-medium text-muted-foreground lg:block">
               {activeItem ? t(activeItem.labelKey) : t('app.name')}
             </p>
 
-            <div className="ms-auto flex items-center gap-2">
+            <div className="ms-auto flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
               <PwaInstallButton />
               <a
                 href={WEBMAIL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-brand/25 bg-brand-soft px-3 text-xs font-semibold text-brand-strong transition-colors hover:bg-brand hover:text-white"
+                aria-label={t('nav.webmail')}
+                title={t('nav.webmailOpen')}
+                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-brand/25 bg-brand-soft px-2.5 text-xs font-semibold text-brand-strong transition-colors hover:bg-brand hover:text-white sm:px-3"
               >
                 <Mail className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>{t('nav.webmail')}</span>
+                <span className="hidden sm:inline">{t('nav.webmail')}</span>
               </a>
               {session.demo ? (
                 <span className="hidden rounded-full border border-warning/25 bg-warning-soft px-2.5 py-1 text-[11px] font-medium leading-none text-warning sm:inline-flex">
                   {t('common.demoShort')}
                 </span>
               ) : null}
-              <PlanBadge plan={session.plan} />
+              <span className="hidden sm:inline-flex">
+                <PlanBadge plan={session.plan} />
+              </span>
               <LanguageSwitcher />
-              <form action={signOutAction} className="lg:hidden">
+              <form action={signOutAction} className="shrink-0 lg:hidden">
                 <button
                   type="submit"
                   aria-label={t('nav.signOut')}
